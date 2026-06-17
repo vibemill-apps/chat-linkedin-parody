@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GroupChatIn – LinkedIn for your group chat dynamics</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f3f2ef; color: #191919; }
+        a { color: #0a66c2; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .navbar { background: #fff; border-bottom: 1px solid #e0dfdc; padding: 0 20px; height: 52px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+        .navbar .logo { font-size: 1.4rem; font-weight: 700; color: #0a66c2; display: flex; align-items: center; gap: 8px; }
+        .navbar .logo span { background: #0a66c2; color: white; border-radius: 4px; padding: 2px 6px; font-size: 0.9rem; }
+        .navbar .nav-links { display: flex; gap: 20px; align-items: center; }
+        .navbar .nav-links a { font-size: 0.9rem; color: #666; font-weight: 500; }
+        .navbar .nav-links a:hover { color: #191919; }
+        .navbar .user-area { display: flex; align-items: center; gap: 10px; }
+        .navbar .user-area .avatar { width: 32px; height: 32px; border-radius: 50%; background: #0a66c2; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem; }
+        .flash-messages { max-width: 800px; margin: 10px auto; padding: 0 20px; }
+        .flash-message { background: #e8f5e9; border: 1px solid #c8e6c9; color: #2e7d32; padding: 10px 16px; border-radius: 4px; margin-bottom: 8px; font-size: 0.9rem; }
+        .container { max-width: 800px; margin: 20px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 8px; border: 1px solid #e0dfdc; padding: 16px; margin-bottom: 16px; }
+        .btn { display: inline-block; padding: 6px 16px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; transition: background 0.2s; }
+        .btn-primary { background: #0a66c2; color: white; }
+        .btn-primary:hover { background: #004182; }
+        .btn-outline { background: transparent; border: 1px solid #0a66c2; color: #0a66c2; }
+        .btn-outline:hover { background: #e2f0ff; }
+        .btn-sm { padding: 4px 12px; font-size: 0.8rem; }
+        .btn-like { background: transparent; border: 1px solid #ccc; color: #666; border-radius: 20px; padding: 4px 12px; cursor: pointer; font-size: 0.8rem; }
+        .btn-like:hover { background: #f0f0f0; }
+        .empty-state { text-align: center; padding: 40px 20px; color: #666; }
+        .empty-state h2 { font-size: 1.5rem; margin-bottom: 10px; }
+        .empty-state p { font-size: 1rem; }
+        .footer { text-align: center; padding: 20px; color: #999; font-size: 0.8rem; border-top: 1px solid #e0dfdc; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span>in</span> GroupChatIn
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Feed</a>
+            {% if session.username %}
+                <a href="{{ url_for('profile', username=session.username) }}">My Profile</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+            {% endif %}
+        </div>
+        <div class="user-area">
+            {% if session.username %}
+                <div class="avatar">{{ session.username[0]|upper }}</div>
+                <span style="font-size:0.9rem;">{{ session.username }}</span>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <div class="footer">
+        GroupChatIn – a parody social network. Not affiliated with LinkedIn. Made with 💬 for college group chat dynamics.
+    </div>
+</body>
+</html>
+<!-- works -->
