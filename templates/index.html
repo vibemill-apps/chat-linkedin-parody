@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+    {% if session.username %}
+        <div class="card">
+            <form action="{{ url_for('new_post') }}" method="POST">
+                <textarea name="content" rows="3" placeholder="Share your latest group chat achievement…" style="width:100%;border:1px solid #ccc;border-radius:4px;padding:8px;font-family:inherit;font-size:0.95rem;resize:vertical;"></textarea>
+                <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+                    <button type="submit" class="btn btn-primary">Post to Feed</button>
+                </div>
+            </form>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>Welcome to GroupChatIn</h2>
+            <p>Turn your group chat chaos into professional achievements. <a href="{{ url_for('login') }}">Login</a> to start posting.</p>
+        </div>
+    {% endif %}
+
+    {% if posts %}
+        {% for post in posts %}
+            <div class="card">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                    <div style="width:40px;height:40px;border-radius:50%;background:#0a66c2;color:white;display:flex;align-items:center;justify-content:center;font-weight:bold;">{{ post.author.display_name[0] }}</div>
+                    <div>
+                        <a href="{{ url_for('profile', username=post.author.username) }}" style="font-weight:600;">{{ post.author.display_name }}</a>
+                        <div style="font-size:0.8rem;color:#666;">{{ post.author.title }} · {{ post.timestamp.strftime('%b %d, %Y at %I:%M %p') }}</div>
+                    </div>
+                </div>
+                <p style="white-space:pre-wrap;margin-bottom:10px;">{{ post.content }}</p>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <form action="{{ url_for('like_post', post_id=post.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn-like">👍 {{ post.likes }} Like</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <h2>No posts yet</h2>
+            <p>Your group chat's greatest hits haven't been documented. Be the first!</p>
+        </div>
+    {% endif %}
+{% endblock %}
