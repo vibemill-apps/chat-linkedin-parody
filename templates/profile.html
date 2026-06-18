@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:16px;">
+            <div style="width:72px;height:72px;border-radius:50%;background:#0a66c2;color:white;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:bold;">{{ user.display_name[0] }}</div>
+            <div>
+                <h1 style="font-size:1.5rem;">{{ user.display_name }}</h1>
+                <p style="color:#666;">{{ user.title }}</p>
+                <p style="color:#0a66c2;font-weight:500;">{{ user.connections }} connections</p>
+            </div>
+        </div>
+        <p style="white-space:pre-wrap;">{{ user.about or 'No about section yet.' }}</p>
+        {% if session.username and session.username != user.username %}
+            <form action="{{ url_for('endorse', username=user.username) }}" method="POST" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <input type="text" name="skill" placeholder="Endorse a skill (e.g. 'can send memes at 3am')" style="flex:1;min-width:200px;padding:6px 10px;border:1px solid #ccc;border-radius:4px;font-size:0.9rem;">
+                <button type="submit" class="btn btn-outline btn-sm">Endorse</button>
+            </form>
+        {% endif %}
+    </div>
+
+    <h2 style="margin:20px 0 10px;font-size:1.2rem;color:#333;">Endorsements</h2>
+    {% if endorsements %}
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+            {% for e in endorsements %}
+                <span style="background:#e2f0ff;color:#0a66c2;padding:4px 12px;border-radius:20px;font-size:0.85rem;">
+                    {{ e.skill }} – endorsed by <a href="{{ url_for('profile', username=e.giver.username) }}">{{ e.giver.display_name }}</a>
+                </span>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="color:#666;margin-bottom:20px;">No endorsements yet. Be the first to endorse!</p>
+    {% endif %}
+
+    <h2 style="margin:20px 0 10px;font-size:1.2rem;color:#333;">Posts by {{ user.display_name }}</h2>
+    {% if posts %}
+        {% for post in posts %}
+            <div class="card">
+                <p style="white-space:pre-wrap;margin-bottom:8px;">{{ post.content }}</p>
+                <div style="display:flex;gap:10px;align-items:center;font-size:0.85rem;color:#666;">
+                    <span>{{ post.timestamp.strftime('%b %d, %Y at %I:%M %p') }}</span>
+                    <form action="{{ url_for('like_post', post_id=post.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn-like">👍 {{ post.likes }}</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="color:#666;">This user hasn't posted anything yet.</p>
+    {% endif %}
+{% endblock %}
