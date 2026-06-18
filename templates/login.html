@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="card" style="max-width:400px;margin:40px auto;">
+        <h2 style="margin-bottom:16px;">Login to GroupChatIn</h2>
+        <p style="color:#666;margin-bottom:16px;">Enter your username. No password needed – this is a parody app for your friend group.</p>
+        <form method="POST">
+            <div style="margin-bottom:12px;">
+                <input type="text" name="username" placeholder="Your username (e.g. alice)" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;font-size:1rem;">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Login / Register</button>
+        </form>
+        <p style="margin-top:12px;font-size:0.85rem;color:#999;">New? Just enter a username and you'll be created automatically.</p>
+    </div>
+{% endblock %}
